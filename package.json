@@ -3,6 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage": "https://flexprice-frontend-assignmen.vercel.app/?path=/docs/introduction--docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Soumyadipgithub/flexprice-frontend-assignmen.git"
+  },
+  "author": "Soumyadip Giri <https://github.com/Soumyadipgithub>",
   "scripts": {
     "dev": "vite --port 3000",
     "generate-meta": "node scripts/generate-meta.js",

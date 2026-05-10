@@ -8,9 +8,9 @@ A hosted Storybook component library extracted from the [FlexPrice](https://gith
 
 ## Live Storybook
 
-🔗 **[Hosted on Vercel](https://YOUR-VERCEL-URL.vercel.app)** ← *replace with your URL after deploying*
+🔗 **[https://flexprice-frontend-assignmen.vercel.app](https://flexprice-frontend-assignmen.vercel.app/?path=/docs/introduction--docs)**
 
-The Introduction page lists every component, every challenge solution, and the architectural decisions worth calling out.
+The Introduction page lists every component, every challenge solution, and the architectural decisions worth calling out. Deep-link straight to it: [/?path=/docs/introduction--docs](https://flexprice-frontend-assignmen.vercel.app/?path=/docs/introduction--docs).
 
 ---
 
