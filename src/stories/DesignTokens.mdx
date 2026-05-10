@@ -59,4 +59,4 @@ All tokens (`sm`, `md`, `lg`, `xl`, `2xl`, `3xl`) collapse to **6px**, with `ful
 
 ## Typography stack
 
-Primary fonts loaded from `src/index.css`: `Inter`, `Geist`, `Open Sans`, `Fira Code` (mono), `Qanelas`. Components default to the system stack via Tailwind; pages opt in to a brand font with `font-inter` etc.
+`src/index.css` loads `Inter`, `Geist`, `Open Sans`, `Fira Code` (mono), and the custom-hosted `Qanelas` family from `src/assets/fonts/qanelas/`. **Inter is the global default** — applied to every element via `* { @apply font-inter }` in `index.css`. Components opt out to mono with `font-fira-code` for code, or to other families when a specific surface needs it. Explicit small-size overrides: `xs: 12px`, `sm: 14px`.
