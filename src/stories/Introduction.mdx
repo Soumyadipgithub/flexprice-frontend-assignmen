@@ -1,0 +1,150 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title='Introduction' />
+
+# FlexPrice — Component Library
+
+A Storybook companion for the [FlexPrice](https://github.com/flexprice/flexprice-front) usage-based billing app. This catalogue documents the reusable UI pieces — the same atoms, molecules and organisms used by the live product.
+
+Submitted by **[Soumyadip Giri](https://github.com/Soumyadipgithub)** as the FlexPrice Frontend Intern take-home assignment.
+
+## How to navigate
+
+The sidebar follows an atomic-design hierarchy:
+
+- **Atoms** — Button, Chip, Input, Select, Tooltip, Spinner, DateRangePicker. Single-purpose primitives, already shipped in the FlexPrice codebase.
+- **Molecules** — MetricCard, DataTable, InvoiceStatusBadge, UsageBar, SearchBar. Composed from atoms.
+- **Organisms** — SidebarNav, PricingTierTable, EmptyState. Page-level sections that compose molecules.
+- **Advanced** — the three differentiator challenges from the brief: Filter Store (Zustand + sessionStorage), Virtualised DataTable (10k rows), and Query Config presets.
+
+## What was built
+
+<table>
+	<thead>
+		<tr>
+			<th align='left'>Section</th>
+			<th align='left'>Stories</th>
+			<th align='left'>Notes</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Atoms</td>
+			<td>7 components, ~30 stories</td>
+			<td>
+				Documented existing FlexPrice atoms (per the brief: <em>"existing atoms you can document rather than re-implement"</em>)
+			</td>
+		</tr>
+		<tr>
+			<td>Molecules</td>
+			<td>5 new components, ~25 stories</td>
+			<td>Built from scratch, composed using FlexPrice's existing atoms</td>
+		</tr>
+		<tr>
+			<td>Organisms</td>
+			<td>3 new components, ~8 stories</td>
+			<td>
+				Built from scratch — <code>PricingTierTable</code> reuses <code>DataTable&lt;T&gt;</code> to demonstrate composition
+			</td>
+		</tr>
+		<tr>
+			<td>Advanced</td>
+			<td>All three challenges</td>
+			<td>
+				A: <code>useFilterStore</code> · B: virtualised DataTable with 10k rows · C: <code>createQueryConfig</code> presets
+			</td>
+		</tr>
+		<tr>
+			<td>Tests</td>
+			<td>13 unit + 3 play tests</td>
+			<td>Vitest + RTL for utilities and components; play functions for interactive components</td>
+		</tr>
+	</tbody>
+</table>
+
+## Where each brief requirement lives
+
+<table>
+	<thead>
+		<tr>
+			<th align='left'>Brief requirement</th>
+			<th align='left'>Where to find it</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Atoms (Button, Chip, Input, Select, Tooltip, Spinner, DateRangePicker)</td>
+			<td>
+				Sidebar → <strong>Atoms / *</strong>
+			</td>
+		</tr>
+		<tr>
+			<td>Molecules (DataTable, MetricCard, InvoiceStatusBadge, UsageBar, SearchBar)</td>
+			<td>
+				Sidebar → <strong>Molecules / *</strong>
+			</td>
+		</tr>
+		<tr>
+			<td>Organisms (SidebarNav, PricingTierTable, EmptyState)</td>
+			<td>
+				Sidebar → <strong>Organisms / *</strong>
+			</td>
+		</tr>
+		<tr>
+			<td>Challenge A — Filter Store (Zustand + sessionStorage + URL fingerprint)</td>
+			<td>
+				Sidebar → <strong>Advanced / Challenge A — Filter Store</strong>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<strong>Challenge B — Virtualised DataTable (10k rows)</strong>
+			</td>
+			<td>
+				Sidebar → <strong>Molecules / DataTable / Virtualised Ten Thousand</strong> <em>(lives under DataTable, not Advanced)</em>
+			</td>
+		</tr>
+		<tr>
+			<td>Challenge C — Query Config presets</td>
+			<td>
+				Sidebar → <strong>Advanced / Challenge C — Query Config</strong>
+			</td>
+		</tr>
+		<tr>
+			<td>Vitest unit tests (utilities)</td>
+			<td>
+				<code>src/lib/format.test.ts</code>, <code>src/lib/status.test.ts</code>, <code>src/lib/queryConfig.test.ts</code>,{' '}
+				<code>src/utils/errorMessage.test.ts</code>
+			</td>
+		</tr>
+		<tr>
+			<td>RTL component render tests</td>
+			<td>
+				<code>src/components/atoms/Input/Input.test.tsx</code>,{' '}
+				<code>src/stories/molecules/InvoiceStatusBadge/InvoiceStatusBadge.test.tsx</code>,{' '}
+				<code>src/stories/molecules/UsageBar/UsageBar.test.tsx</code>
+			</td>
+		</tr>
+		<tr>
+			<td>Storybook play (interaction) tests</td>
+			<td>Inside Button, Input, SearchBar stories — click "Run tests" in the Storybook panel</td>
+		</tr>
+	</tbody>
+</table>
+
+## Architectural decisions worth calling out
+
+1. **One source of truth for status colours** — `src/lib/status.ts` exposes `statusToVariant`. Every status pill in the app routes through it, so adding a new status is a one-line change.
+2. **Generic `<DataTable<T>>`** — sorted, paginated, virtualisable. The PricingTierTable organism is a thin wrapper, proving the API holds up under composition.
+3. **`createMeta()` Storybook helper** — every story file is ~10 lines because boilerplate (`title`, `tags`, `parameters`) lives in one place.
+4. **Query presets, not raw numbers** — `REALTIME / DEFAULT / STATIC` named cache policies make it possible to grep for "live data" or "rarely-changes data" across the codebase. See _Advanced/Challenge C_.
+5. **Filter state lives in sessionStorage, not the URL** — only a 4-char fingerprint goes to the URL, so the page is bookmarkable without bloat. See _Advanced/Challenge A_.
+
+## Running locally
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static build → storybook-static/
+npm run test             # Vitest
+```

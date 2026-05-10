@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title='Advanced/Challenge C — Query Config' />
+
+# Challenge C — Configurable React-Query Caching
+
+A common failure mode in React-Query codebases is scattering raw `staleTime` / `gcTime` numbers across dozens of `useQuery` call sites. After three months you cannot answer _"how is this screen cached?"_ without grepping. The fix is a tiny utility that names the **intent** rather than the milliseconds.
+
+## API
+
+```ts
+import { createQueryConfig, REALTIME, DEFAULT_PRESET, STATIC_PRESET } from '@/lib/queryConfig';
+```
+
+Three presets:
+
+<table>
+	<thead>
+		<tr>
+			<th align='left'>Preset</th>
+			<th align='right'>
+				<code>staleTime</code>
+			</th>
+			<th align='right'>
+				<code>gcTime</code>
+			</th>
+			<th align='left'>Use for</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>
+				<code>REALTIME</code>
+			</td>
+			<td align='right'>0</td>
+			<td align='right'>1 min</td>
+			<td>live usage meters, in-flight invoices</td>
+		</tr>
+		<tr>
+			<td>
+				<code>DEFAULT_PRESET</code>
+			</td>
+			<td align='right'>5 min</td>
+			<td align='right'>10 min</td>
+			<td>most server reads</td>
+		</tr>
+		<tr>
+			<td>
+				<code>STATIC_PRESET</code>
+			</td>
+			<td align='right'>30 min</td>
+			<td align='right'>60 min</td>
+			<td>plan definitions, currency tables</td>
+		</tr>
+	</tbody>
+</table>
+
+## Usage
+
+```ts
+const opts = createQueryConfig(STATIC_PRESET, {
+	queryKey: ['plans'],
+	queryFn: fetchPlans,
+});
+
+const { data } = useQuery(opts);
+```
+
+Overrides always win. A "refresh now" button can pass `{ staleTime: 0 }` without changing the preset.
+
+## Why presets, not raw numbers?
+
+- **Reviewable.** A grep for `STATIC_PRESET` lists every "rarely changes" cache in the codebase.
+- **Tunable centrally.** Bump the default once when product needs change, instead of doing 40 PRs.
+- **Self-documenting.** A reader sees `REALTIME` and knows the screen is hot, not "5 minutes" and wonders if that's a typo.
+
+## Tested behaviour
+
+`src/lib/queryConfig.test.ts` covers:
+
+- Preset values are applied when no overrides are passed.
+- Overrides win over preset values.
+- Arbitrary `useQuery` options pass through unchanged.

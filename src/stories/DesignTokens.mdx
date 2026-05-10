@@ -1,0 +1,62 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title='Design Tokens' />
+
+# Design Tokens
+
+The FlexPrice app is built on Tailwind CSS with custom CSS variables defined in `src/index.css`. Components in this library reference those tokens directly so they stay in sync with the production app.
+
+## Colour tokens
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12 }}>
+	{[
+		{ name: 'background', cls: 'bg-background border' },
+		{ name: 'foreground', cls: 'bg-foreground text-background' },
+		{ name: 'card', cls: 'bg-card border' },
+		{ name: 'primary', cls: 'bg-primary text-primary-foreground' },
+		{ name: 'secondary', cls: 'bg-secondary text-secondary-foreground' },
+		{ name: 'muted', cls: 'bg-muted' },
+		{ name: 'accent', cls: 'bg-accent' },
+		{ name: 'destructive', cls: 'bg-destructive text-destructive-foreground' },
+		{ name: 'border', cls: 'bg-border' },
+		{ name: 'blue', cls: 'bg-blue text-white' },
+		{ name: 'blue-light', cls: 'bg-blue-light' },
+	].map((t) => (
+		<div key={t.name} style={{ borderRadius: 6, overflow: 'hidden', border: '1px solid #eee' }}>
+			<div
+				className={t.cls}
+				style={{ height: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontFamily: 'monospace' }}>
+				{t.name}
+			</div>
+			<div style={{ padding: '6px 8px', fontFamily: 'monospace', fontSize: 11, color: '#666' }}>bg-{t.name}</div>
+		</div>
+	))}
+</div>
+
+## Status pill scheme
+
+Status pills (Chip / InvoiceStatusBadge) use a fixed 5-variant scheme keyed off `statusToVariant(status)` in `src/lib/status.ts`:
+
+<div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+	{[
+		{ v: 'success', bg: '#ECFBE4', fg: '#377E6A', label: 'success · paid · active' },
+		{ v: 'warning', bg: '#FFF7ED', fg: '#C2410C', label: 'warning · pending · draft' },
+		{ v: 'failed', bg: '#FEE2E2', fg: '#DC2626', label: 'failed · overdue · cancelled' },
+		{ v: 'info', bg: '#EFF8FF', fg: '#2F6FE2', label: 'info · default fallback' },
+		{ v: 'default', bg: '#F0F2F5', fg: '#57646E', label: 'default · archived · void' },
+	].map((s) => (
+		<span
+			key={s.v}
+			style={{ background: s.bg, color: s.fg, borderRadius: 8, padding: '4px 10px', fontSize: 13, border: `1px solid ${s.bg}` }}>
+			{s.label}
+		</span>
+	))}
+</div>
+
+## Border radius
+
+All tokens (`sm`, `md`, `lg`, `xl`, `2xl`, `3xl`) collapse to **6px**, with `full` reserved for pills (9999px). This is intentional — it keeps every surface in the app visually consistent with no per-component decision.
+
+## Typography stack
+
+Primary fonts loaded from `src/index.css`: `Inter`, `Geist`, `Open Sans`, `Fira Code` (mono), `Qanelas`. Components default to the system stack via Tailwind; pages opt in to a brand font with `font-inter` etc.
